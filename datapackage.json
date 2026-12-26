@@ -613,9 +613,14 @@
               "y": {
                 "field": "name",
                 "type": "nominal",
-                "sort": {
-                  "field": "o"
-                },
+                "sort": [
+                  "Propane",
+                  "Diesel",
+                  "Gasoline",
+                  "Ethane",
+                  "Petroleum coke",
+                  "Jet fuel"
+                ],
                 "axis": {
                   "title": "",
                   "labelFontSize": 13,
@@ -674,9 +679,14 @@
               "y": {
                 "field": "name",
                 "type": "nominal",
-                "sort": {
-                  "field": "o"
-                },
+                "sort": [
+                  "Propane",
+                  "Diesel",
+                  "Gasoline",
+                  "Ethane",
+                  "Petroleum coke",
+                  "Jet fuel"
+                ],
                 "axis": {
                   "title": "",
                   "labelFontSize": 13,
