@@ -11,12 +11,12 @@ factcheck: independent agent, 27 December 2026
 
 Page: https://datahub.io/core/us-fuel-exports
 
-Hook: The fuel America exports most is propane.
+Hook: By volume, the oil product America exports most is propane.
 
 One line: US exports of propane, diesel, gasoline, jet fuel and crude oil, every month since 1981.
 
 Post (own channels):
-- The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, on top of its crude oil. The biggest is propane. Every month since 1981: https://datahub.io/core/us-fuel-exports
+- The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, on top of its crude oil. By volume, the biggest is propane. Every month since 1981: https://datahub.io/core/us-fuel-exports
 
 Credit: Source: US Energy Information Administration.
 
@@ -27,7 +27,7 @@ Companion story angle: Who buys America's propane, and what for?
 ## bluesky
 
 ```
-The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, on top of its crude oil. The biggest is propane. Every month since 1981: {link}
+The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, on top of its crude oil. By volume, the biggest is propane. Every month since 1981: {link}
 ```
 
 approve:

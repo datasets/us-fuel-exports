@@ -2,9 +2,9 @@ The US exported 8.1 million barrels a day of fuels and other oil products in Aug
 
 ## What stands out
 
-- **Propane is the biggest.** The US sent abroad 2 million barrels a day in the first nine months of 2026, against 1.5 million of diesel and 0.8 million of gasoline. In 2005 it was 37,000.
+- **By volume, propane is the biggest.** The US exported 2 million barrels a day in the first nine months of 2026, against 1.5 million of diesel and 0.8 million of gasoline. In 2005 it was 37,000. A barrel of propane holds less energy than a barrel of diesel, so counted in energy diesel may still lead.
 - **2026 brought a jump.** From January to September exports without crude oil were 14% higher than a year earlier. Diesel rose 22% and jet fuel 54%.
-- **Fuel exports are nearly twice crude exports**: 7.5 million barrels a day against 4.4 million over the 12 months to September 2026.
+- **Exports of products are 1.7 times those of crude**: 7.5 million barrels a day against 4.4 million over the 12 months to September 2026. Most exports of crude oil were banned until December 2015.
 - **Gasoline is the exception.** Its record is still November 2017, at 1.1 million barrels a day.
 
 ## Data
@@ -13,10 +13,11 @@ The US exported 8.1 million barrels a day of fuels and other oil products in Aug
 
 ## Caveats
 
-- **These are exports, not exports minus imports.** The US also buys oil and fuel from abroad.
+- **These are exports, not exports minus imports.** The US also buys oil and fuel from abroad. The EIA counts shipments to US territories such as Puerto Rico as exports.
 - **Propane and ethane are part of `gas_liquids`.** Don't add them to it.
 - **"Oil products" is wide.** It includes propane, butane and ethane, most of which come from natural gas.
-- **Gasoline means finished gasoline.** Components for blending abroad are in `other`.
+- **Gasoline means finished gasoline.** Components for blending abroad are in `other`, and so are biodiesel and renewable diesel. `diesel` includes heating oil.
+- **Blank is not zero.** The series for propane starts in 2004 and for ethane in 2014. A 0 in the early 1980s means less than 500 barrels a day.
 - **Recent months can be revised.**
 
 ## Source and licence

@@ -1,7 +1,7 @@
 {
   "name": "us-fuel-exports",
   "title": "US Exports of Diesel, Gasoline, Propane and Jet Fuel, Monthly",
-  "description": "The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, seven times as much as in 2005. Propane is the biggest. Exports of diesel, gasoline, propane, jet fuel and crude oil every month since 1981.",
+  "description": "The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, seven times as much as in 2005. By volume, propane is the biggest. Exports of diesel, gasoline, propane, jet fuel and crude oil every month since 1981.",
   "keywords": [
     "US fuel exports",
     "diesel exports",
@@ -134,7 +134,7 @@
   "views": [
     {
       "name": "growth",
-      "title": "The US sells more fuel abroad than ever, and nearly twice as much of it as crude oil",
+      "title": "US exports of fuels and other oil products are at their highest since at least 1981, and 70% larger than those of crude oil",
       "description": "US exports of crude oil, and of fuels and other oil products, million barrels a day, average of the last 12 months, December 1981 to September 2026.",
       "resources": [
         "monthly"
@@ -399,8 +399,8 @@
               "fontWeight": 600,
               "color": "#6b7280",
               "align": "center",
-              "dx": 14,
-              "dy": 34
+              "dx": 2,
+              "dy": 48
             },
             "encoding": {
               "x": {
@@ -541,7 +541,7 @@
     },
     {
       "name": "products",
-      "title": "Propane is the fuel the US exports most, ahead of diesel",
+      "title": "By volume, propane is the biggest oil product the US exports, ahead of diesel",
       "description": "US exports by product, million barrels a day, average of January to September 2026.",
       "resources": [
         "monthly"
