@@ -1,0 +1,714 @@
+{
+  "name": "us-fuel-exports",
+  "title": "US Exports of Diesel, Gasoline, Propane and Jet Fuel, Monthly",
+  "description": "The US exported a record 8.1 million barrels a day of fuels and other oil products in August 2026, seven times as much as in 2005. Propane is the biggest. Exports of diesel, gasoline, propane, jet fuel and crude oil every month since 1981.",
+  "keywords": [
+    "US fuel exports",
+    "diesel exports",
+    "gasoline exports",
+    "propane exports",
+    "jet fuel exports",
+    "petroleum product exports",
+    "EIA"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration: Exports by Product",
+      "path": "https://www.eia.gov/dnav/pet/pet_move_exp_dc_nus-z00_mbblpd_m.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 150,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "US exports of oil and fuels by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "Crude oil and all oil products. Thousand barrels a day."
+          },
+          {
+            "name": "crude_oil",
+            "type": "integer",
+            "description": "Crude oil. Thousand barrels a day."
+          },
+          {
+            "name": "gas_liquids",
+            "type": "integer",
+            "description": "Liquids from natural gas and refineries, such as propane, ethane and butane (hydrocarbon gas liquids). Thousand barrels a day."
+          },
+          {
+            "name": "diesel",
+            "type": "integer",
+            "description": "Diesel and heating oil (distillate fuel oil). Thousand barrels a day."
+          },
+          {
+            "name": "gasoline",
+            "type": "integer",
+            "description": "Finished gasoline. Components for blending are in 'other'. Thousand barrels a day."
+          },
+          {
+            "name": "jet_fuel",
+            "type": "integer",
+            "description": "Jet fuel. Thousand barrels a day."
+          },
+          {
+            "name": "petroleum_coke",
+            "type": "integer",
+            "description": "Petroleum coke, a solid fuel left over from refining. Thousand barrels a day."
+          },
+          {
+            "name": "residual_fuel_oil",
+            "type": "integer",
+            "description": "Heavy fuel oil, burned mostly by ships and power plants. Thousand barrels a day."
+          },
+          {
+            "name": "propane",
+            "type": "integer",
+            "description": "Propane. Part of gas liquids. From January 2004. Thousand barrels a day."
+          },
+          {
+            "name": "ethane",
+            "type": "integer",
+            "description": "Ethane, a raw material for plastics. Part of gas liquids. From January 2014. Thousand barrels a day."
+          },
+          {
+            "name": "other",
+            "type": "integer",
+            "description": "Everything else, such as naphtha, ethanol, gasoline components, lubricants and asphalt. Thousand barrels a day."
+          },
+          {
+            "name": "all_except_crude",
+            "type": "integer",
+            "description": "The total without crude oil. Thousand barrels a day."
+          },
+          {
+            "name": "all_except_crude_12_month_average",
+            "type": "integer",
+            "description": "The total without crude oil, average of this and the 11 months before. Thousand barrels a day."
+          },
+          {
+            "name": "crude_oil_12_month_average",
+            "type": "integer",
+            "description": "Crude oil, average of this and the 11 months before. Thousand barrels a day."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "growth",
+      "title": "The US sells more fuel abroad than ever, and nearly twice as much of it as crude oil",
+      "description": "US exports of crude oil, and of fuels and other oil products, million barrels a day, average of the last 12 months, December 1981 to September 2026.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.all_except_crude_12_month_average) && datum.all_except_crude_12_month_average !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.all_except_crude_12_month_average)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "All except crude oil, average of 12 months, million barrels a day",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.crude_oil_12_month_average) && datum.crude_oil_12_month_average !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.crude_oil_12_month_average)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Crude oil, average of 12 months, million barrels a day",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2014-06-01'"
+              },
+              {
+                "calculate": "toNumber(datum.all_except_crude_12_month_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Fuels and other'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -8,
+              "dy": -22
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2014-06-01'"
+              },
+              {
+                "calculate": "toNumber(datum.all_except_crude_12_month_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'oil products'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -8,
+              "dy": -6
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2022-01-01'"
+              },
+              {
+                "calculate": "toNumber(datum.crude_oil_12_month_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Crude oil'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 14,
+              "dy": 34
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.all_except_crude_12_month_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.crude_oil_12_month_average)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 5,
+                  "format": ".0f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "products",
+      "title": "Propane is the fuel the US exports most, ahead of diesel",
+      "description": "US exports by product, million barrels a day, average of January to September 2026.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "filter": "datum.day >= '2026-01-01' && datum.day <= '2026-09-01'"
+          },
+          {
+            "fold": [
+              "propane",
+              "diesel",
+              "gasoline",
+              "ethane",
+              "petroleum_coke",
+              "jet_fuel"
+            ],
+            "as": [
+              "key",
+              "val"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.val)/1000",
+            "as": "q"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "q",
+                "as": "v"
+              }
+            ],
+            "groupby": [
+              "key"
+            ]
+          },
+          {
+            "calculate": "datum.key == 'propane' ? 'Propane' : datum.key == 'diesel' ? 'Diesel' : datum.key == 'gasoline' ? 'Gasoline' : datum.key == 'ethane' ? 'Ethane' : datum.key == 'petroleum_coke' ? 'Petroleum coke' : 'Jet fuel'",
+            "as": "name"
+          },
+          {
+            "calculate": "-datum.v",
+            "as": "o"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.7
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "o"
+                },
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 4,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.4
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.key == 'propane'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "name",
+                  "type": "nominal",
+                  "title": "Product"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Million barrels a day",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "name",
+                "type": "nominal",
+                "sort": {
+                  "field": "o"
+                },
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million barrels a day",
+                  "tickCount": 4,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    2.4
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
