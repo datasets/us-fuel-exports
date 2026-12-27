@@ -135,7 +135,7 @@
     {
       "name": "growth",
       "title": "US exports of fuels and other oil products are at their highest since at least 1981, and 70% larger than those of crude oil",
-      "description": "US exports of crude oil, and of fuels and other oil products, million barrels a day, average of the last 12 months, December 1981 to September 2026.",
+      "description": "US exports of crude oil, and of fuels and other oil products, million barrels a day, average of the last 12 months, since December 1981.",
       "resources": [
         "monthly"
       ],
@@ -542,7 +542,7 @@
     {
       "name": "products",
       "title": "By volume, propane is the biggest oil product the US exports, ahead of diesel",
-      "description": "US exports by product, million barrels a day, average of January to September 2026.",
+      "description": "Six of the main products, million barrels a day, average of January to September 2026. Butane, at 0.7 million, is not shown.",
       "resources": [
         "monthly"
       ],

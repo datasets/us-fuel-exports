@@ -4,4 +4,4 @@
 
 Licence (https://www.eia.gov/about/copyrights_reuse.php): US government publications are in the public domain and not subject to copyright protection; the EIA asks to be credited with the date.
 
-Changes made: started in January 1981; ten products chosen and given plain names; the rest summed as 'other'; averages of 12 months worked out. No figure altered.
+Changes made: started in January 1981; ten series chosen (the total, crude oil and eight products or groups) and given plain names; the rest summed as 'other'; averages of 12 months worked out. No figure altered.
